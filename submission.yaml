@@ -12,10 +12,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: my-harness
-model_api: google-cloud/claude-opus-5-5
+name: my-ple-harness
+model_api: openai-compatible/glm5.3-flash
+model_base_url: https://api.sarvam.ai/v2
 install: >-
   npm ci --prefix {src} --no-fund --no-audit
   && uv venv --python 3.12 /opt/harness/venv
   && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
 serve: /opt/harness/venv/bin/python {src}/serve.py
+
